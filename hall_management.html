@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hall management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/w3.css">
+</head>
+<body>
+<div class="w3-sidebar">
+  <!---common menu-->
+  <a href="hall_management.html" class="w3-bar-item w3-button active">
+    <i class="fas fa-utensil"></i>hall management
+  </a>
+</div>
+
+<div class="main-content">
+  <div class="w3-container w3-teal">
+    <h1>
+      <i class="fas fa-building"></i> hallManagement
+    </h1>
+  </div>
+</div>
+<!--hall list-->
+<div class="w3-card w3-padding">
+  <table>
+    <tr>
+      <th> hallName</th>
+      <th> location</th>
+      <th> space</th>
+      <th> operationTime</th>
+      <th> operater</th>
+    </tr>
+
+    <tr>
+      <td> HommandHall</td>
+      <td> dorm1</td>
+      <td> 258</td>
+      <td> 07:00am-8:00pm</td>
+      <td>
+       <button class="w3-button w3-teal w3-tiny">edit</button>
+        <button class="w3-button w3-teal w3-tiny">insert</button>
+        <button class="w3-button w3-teal w3-tiny">delete</button>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<!--add new hall--->
+<div class="w3-card w3-padding w3-margin-top">
+   <h3><i class="fas fa-plus-circle"></i>add new hall</h3>
+     <form>
+       <div class="w3-row-padding">
+         <div class="w3-half">
+           <lable>hallName</lable>
+           <input class="w3-input" type="text" required>
+         </div>
+         <div class="w3-half">
+           <lable>location</lable>
+           <input class="w3-input" type="text" required>
+         </div>
+       </div>
+       <button class="w3-button w3-teal">submit</button>
+     </form>
+</div>
+</body>
+</html>

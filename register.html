@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StudentFoodSystem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <style>
+    .register-container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+ <div class="w3-container register-container">
+   <div class="w3-card-4">
+     <div class="w3-container w3-teal">
+       <h2>Student  FoodSystem Registeration</h2>
+     </div>
+     <form class="w3-container" id="registerForm" >
+       <p><lable> Full Name</lable>
+         <input class="w3-input" type="text" id="username" name="username" required></p>
+       <p>
+         <lable> Email</lable>
+         <input class="w3-input" type="email" id="email" name="email" required>
+       </p>
+       <p>
+         <lable> Password</lable>
+         <input class="w3-input" type="password" id="password" name="password" required>
+       </p>
+       <p>
+         <lable> Confirm Password</lable>
+         <input class="w3-input" type="password" id="confirmPassword" name="confirmPassword" required>
+       </p>
+       <p>
+         <lable> Meal Plan</lable>
+         <select class="w3-select" name="mealPlan" id ="mealPlan">
+            <option value="basic">Basic</option>
+            <option value="stand">Stand</option>
+            <option value="Premiure">Premiure</option>
+          </select>
+       </p>
+       <p>
+         <label>User Level</label>
+         <select class="w3-select" id="user_level" name="user_level" required>
+           <option value="">Choose user level</option>
+           <option value="student">Student</option>
+           <option value="staff">Staff</option>
+           <option value="admin">Admin</option>
+         </select>
+       </p>
+       <input class="w3-check" type="checkbox" id="agreeTerms" required>
+       <label for="agreeTerms"> I agree to the terms and conditions</label>
+       <p>
+
+         <button class="w3-button w3-teal" type="submit" >Register</button>
+         <a href="login.html" class="w3-button w3-gray">Back to Login</a>
+       </p>
+     </form>
+   </div>
+ </div>
+<script>
+  document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // 获取表单字段
+
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const mealPlan = document.getElementById('mealPlan').value;
+    const user_level = document.getElementById('user_level').value;
+    const agreeTerms = document.getElementById('agreeTerms').checked;
+
+    // 校验密码
+    if (password !== confirmPassword) {
+      alert('Passwords do not match!');
+      return;
+    }
+
+    // 校验是否勾选条款
+    if (!agreeTerms) {
+      alert('You must agree to the terms and conditions.');
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/users/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username,
+          email,
+          password,
+          user_level
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert('Registration successful! Please login.');
+        window.location.href = 'login.html';
+      } else {
+        console.log('Registration response:', data);
+        alert((data.error || data.errors?.map(e => e.msg).join(', ') || 'Registration failed'));
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Network or server error');
+    }
+  });
+</script>
+</body>
+</html>

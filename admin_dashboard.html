@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/w3.css">
+<head>
+    <meta charset="UTF-8">
+        .metric-
+        <title>Admin Dashboard</title>
+        <style>
+         .dashboard-container {padding: 20px;}
+        .metric-card {padding: 20px; text-align: center;}value {font-size: 2.5em; font-weight: bold;}
+         .admin-container {
+           max-width: 800px;
+           margin: 50px auto;
+           padding: 20px;
+         }
+         .admin-button {
+           width: 100%;
+           margin-bottom: 15px;
+         }
+        </style>
+</head>
+
+<body>
+ <!--sideBar--->
+
+ <div class="w3-sidebar w3-bar-block w3-light-grey w3-card" style="width:200px;">
+
+   <div class="w3-container w3-teal">
+     <h2>Admin Panel</h2>
+   </div>
+   <div class="w3-container admin-container">
+     <a href="hall_management.html" class="w3-button w3-blue admin-button">Hall Management</a>
+     <a href="menu_management.html" class="w3-button w3-green admin-button">Menu Management</a>
+     <a href="orders_management.html" class="w3-button w3-orange admin-button">Orders Management</a>
+   </div>
+ </div>
+  <div style="margin-left:200px" class="dashboard-container">
+      <!--data maintained--->
+       <div class="w3-row-padding">
+           <div class="w3-third">
+               <div class="w3-card metric-card w3-green">
+                   <h4> <i class="fas fa-coins"></i>Daily Revenue</h4>
+                   <div class="metric-value">$1,244</div>
+               </div>
+           </div>
+           <div class="w3-third">
+               <div class="w3-card metric-card w3-blue">
+                   <h4> <i class="fas fa-coins"></i>Active Orders</h4>
+                   <div class="metric-value">$1,244</div>
+               </div>
+           </div>
+           <div class="w3-third">
+               <div class="w3-card metric-card w3-orange">
+                   <h4> <i class="fas fa-utensils"></i>Menu Items</h4>
+                   <div class="metric-value">45/div>
+               </div>
+          </div>
+ </div>
+ </div>
+      <!---staffAdmin--->
+      <div class="w3-card w3-margin-top">
+          <header class="w3-container w3-teal">
+              <h4> <i class="fas fa-users-cog"></i>Staff List</h4>
+          </header>
+          <table class="w3-table w3-striped">
+              <tr>
+                  <th>Name</th>
+                  <th>Position</th>
+                  <th>Action</th>
+              </tr>
+              <tr>
+                  <td>John Doe</td>
+                  <td>Chef</td>
+                  <td>
+                      <button class="w3-button w3-teal w3-tiny">Edit</button>
+                      <button class="w3-button w3-teal w3-tiny">Delete</button>
+                  </td>
+              </tr>
+          </table>
+      </div>
+
+</body>
+</html>

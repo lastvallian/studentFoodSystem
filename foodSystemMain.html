@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Student Food System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/w3.css">
+  <style>
+    .search-container{padding: 10px 0;}
+    .food-cart:hover{transform: scale(1.02);}
+    .category-btn {margin-bottom:5px}
+    .cart-item{padding:8px 0;border-bottom:1px solid#ddd;}
+  </style>
+</head>
+<body>
+<!-- Toggle button -->
+<button onclick="toggleSidebar()" class="w3-button w3-teal">☰ Menu</button>
+<!--side bar-->
+<div class="sidebar-container" id="mySidebar" style="display: none;">
+  <div class="w3-sidebar w3-bar-block w3-light-grey w3-card" style="width:150px">
+    <div class="w3-container w3-teal">
+      <h3 Menu></h3>
+    </div>
+    <button class="w3-bar-item w3-button category-btn" onclick="filterCategory('all')">All items</button>
+    <button class="w3-bar-item w3-button category-btn" onclick="filterCategory('main')">Main dishes</button>
+    <button class="w3-bar-item w3-button category-btn" onclick="filterCategory('snacks')">Snacks</button>
+    <button class="w3-bar-item w3-button category-btn" onclick="filterCategory('drinks')">Drinks</button>
+    <button class="w3-bar-item w3-button category-btn" onclick="filterCategory('desserts')">Dessert</button>
+    <div class="w3-container w3-padding-16">
+      <button class="w3-button w3-red w3-block">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!--MainContent-->
+<div class="main-content"><div style="margin-left:300px">
+  <div class="w3-container w3-teal w3-margin-bottom">
+    <h1>Student Food System</h1>
+    <div class="w3-right">
+      <span class="w3-large"> Hi, Student!</span>
+      <span class="w3-badge w3-xlarge w3-margin-left" onclick="toggleCart()">
+                <span id="cart-count">0</span>
+            </span>
+    </div>
+  </div>
+
+  <!---Search Bar--->
+  <div class="w3-container search-container">
+    <div class="w3-row">
+      <div class="w3-col m10">
+        <input class="w3-input w3-border" onkeyup type="text" placeholder="Search for food"
+               id="searchInput" onclick="handleSearch()" />
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Food Cart (Hidden by Default)--->
+  <div id="foodCart" class="w3-container w3-card w3-white w3-margin-buttom" style="display:none">
+    <h3> Your Food Cart</h3>
+    <div id="cartitems"></div>
+    <div class="w3-container w3-padding-16">
+      <p> Total:$<span id="cartTotal">0.00</span></p>
+      <!--dinning hall option--->
+      <select id="hallSelect" class="w3-select w3-border w3-margin-bottom">
+        <option value="">choose dinning hall</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+      </select>
+      <!-- input dinning time-->
+      <input type="datetime-local" id="pickupTime"  class="w3-input w3-border w3-margin-bottom"/>
+      <button class="w3-button w3-teal"  onclick="createOrder()"> CheckOut</button>
+    </div>
+  </div>
+
+  <!-- Recent Orders--->
+  <div class="w3-container w3-card w3-white w3-margin-bottom">
+    <h3> Recent Orders</h3>
+    <div class="w3-row-padding" id="recentOrders"></div>
+  </div>
+  <!---Popular dishes--->
+  <div class="w3-container w3-card w3-white w3-margin-bottom">
+    <h3> Popular Dishes</h3>
+    <div class="w3-row-padding" id="popularDishes">
+    </div>
+  </div>
+  <!---Current dishes--->
+  <div class="w3-container w3-card w3-white w3-margin-bottom">
+    <h3> CurrentMenu</h3>
+    <div class="w3-row-padding" id="currentMenus">
+    </div>
+  </div>
+
+  <!---FoodMenu-->
+  <div class="w3-container w3-card w3-white">
+    <h3>Food Menu</h3>
+    <div class="w3-row-padding" id ="foodMenu"></div>
+    <a href="foodSystemPayment.html" class="w3-button w3-green">Go to Payment</a>
+    <button class="w3-button w3-red w3-block" onclick="logout()">Logout</button>
+  </div>
+</div>
+<script>
+
+
+  //sideBar
+  function toggleSidebar() {
+    const sidebar = document.getElementById('mySidebar');
+    if (sidebar) {
+      // 如果 sidebar 是显示状态，则隐藏它，否则显示它
+      sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+    }
+  }
+
+  function selectCategory(category) {
+    filterCategory(category); //
+    console.log("filterCategory",category);
+    document.getElementById('mySidebar').style.display = 'none'; // automatic display none sidebar
+  }
+  // cartItems and currentMenu
+  let cartItems=[];
+  let currentMenu=[];
+
+  //initial loading
+
+  document.addEventListener('DOMContentLoaded',async()=>{
+    await loadUserInfo();//getUserInfo
+    await loadDiningHalls();//loading dining hall
+    await  loadCurrentMenu();//loading currentMenu
+    await loadRecentOrders();
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const searchTerm = e.target.value.toLowerCase();
+      const filtered = currentMenu.items.filter(item =>
+        item.item_name.toLowerCase().includes(searchTerm) ||
+        (item.description && item.description.toLowerCase().includes(searchTerm))
+      );
+      renderFilteredItems(filtered);
+    });
+  });
+
+  //load userInfo
+  async function loadUserInfo(){
+    try{
+      const response= await fetch('/api/users/currentUser');
+      if(!response.ok) throw  new Error('Not logged in');
+      const user= await response.json();
+      console.log('user',user);
+      const greetingSpan = document.querySelector('.w3-right .w3-large');
+      if (greetingSpan) {
+        greetingSpan.textContent = `Hi, ${user.user_name} (${user.user_id})!`;
+      }
+    }catch(err){
+      console.error('Failed to load user info:', err);
+    }
+
+  }
+  //load recent orders
+  async function loadRecentOrders() {
+    try {
+
+      const userResponse = await fetch('/api/users/currentUser');
+      const user = await userResponse.json();
+      const userId = user.user_id;
+
+      const response = await fetch(`/api/orders?user_id=${userId}&limit=3`);
+      if (!response.ok) throw new Error('Failed to get orders');  // corrected date
+      const orders = await response.json();
+
+      // corrected id for recenter Orders
+      const container = document.getElementById('recentOrders');
+      if (!container) {
+        console.error('Container not found');
+        return;
+      }
+
+      container.innerHTML = orders.map(order => `
+      <div class="w3-third w3-margin-bottom">
+        <div class="w3-card w3-padding">
+          <p><b>${order.hall_name} orders</b></p> <!-- add some space -->
+         <p>Amount: $${Number(order.total_amount).toFixed(2)}</p><!-- amount format -->
+          <p>Status: ${order.status}</p>
+          <p>Time: ${new Date(order.created_at).toLocaleString()}</p> <!-- format date -->
+          <button class="w3-button w3-red w3-small"
+                  onclick="cancelOrder('${order.order_id}')">
+            Cancel Order
+          </button>
+        </div>
+      </div>
+    `).join('');
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Unable to load orders');
+    }
+  }
+
+
+  //loading menu
+  async function loadCurrentMenu(){
+    try{
+      const response= await fetch('/api/menu/current');
+      console.log("Fetching /api/menu/current...", response);
+      const menuData= await response.json();
+      console.log("Fetched menu data:", menuData);
+      currentMenu =menuData;
+      renderMenu(menuData);
+      renderPopularDishes();
+    }catch (error){
+      console.error("loading menu unsucessful",error);
+      document.getElementById('foodMenu').innerHTML = '<p>loading menu failured!</p>';
+    }
+  }   //get dinninghall List
+  async function loadDiningHalls(){
+    try{
+      const response =await fetch('/api/dining_halls');
+      const halls= await response.json();
+      console.log('dininghalls:', halls);
+      const select =document.getElementById(
+        'hallSelect'
+      );
+      select.innerHTML = '<option value="">choose dining hall</option>' +
+        halls.map(hall => `
+    <option value="${hall.hall_id}">${hall.hall_name}</option>
+  `).join('');
+    }
+    catch(error){
+      console.error('loading dinning hall failure',error);
+    }
+  }
+  //render menu
+  // Render menu with optional category filter
+  function renderMenu(filterCategory = 'all') {
+    const container = document.getElementById('foodMenu');
+
+    if (!currentMenu || !currentMenu.items) {
+      console.error("renderMenu failed: currentMenu is undefined or missing items");
+      container.innerHTML = "<p>No menu data available.</p>";
+      return;
+    }
+
+    let filteredItems = currentMenu.items;;
+     console.log("currentMenu for render filteredItems",filteredItems);
+
+    // Filter menu items by selected category (if applicable)
+    if (filterCategory !== 'all') {
+      filteredItems = filteredItems.filter(item => item.category === filterCategory);
+      console.log("Rendering items to DOM", filteredItems );
+    }
+
+    // Render filtered items
+    renderFilteredItems(filteredItems);
+  }
+
+  // Render the filtered items on the page
+  function renderFilteredItems(items) {
+    const container = document.getElementById('foodMenu');
+    container.innerHTML = items.map(item => `
+    <div class="w3-col m4 w3-margin-bottom">
+      <div class="w3-card w3-padding food-item ${!item.availability ? 'w3-opacity' : ''}">
+        <h4>${item.item_name}</h4>
+        <p>${item.description || ""}</p>
+        <div class="w3-row">
+          <div class="w3-half">
+            <p>Price: $${item.price.toFixed(2)}</p>
+            ${item.stock > 0 ? `<p>Storage: ${item.stock}</p>` : `<p class="w3-text-red">Sold out</p>`}
+          </div>
+          <div class="w3-half">
+            <button class="w3-button w3-teal w3-small"
+              ${!item.availability || item.stock < 1 ? 'disabled' : ''}
+              onclick="addToCart(${item.item_id})">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  }
+  //category filter
+  function filterCategory(category) {
+    renderMenu(category === 'dessert' ? 'dessert' : category);
+
+// searching
+    document.getElementById('searchInput').addEventListener(
+      'input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filtered = currentMenu.items.filter(item =>
+          item.item_name.toLowerCase().includes(searchTerm ||
+            (item.description && item.description.toLowerCase().includes(searchTerm))
+          ));
+        renderFilteredItems(filtered);
+      }
+    )}
+
+  // render populoarDishes
+  function renderPopularDishes() {
+    const container = document.getElementById('popularDishes');
+    //display first 3 dishes
+    const popular = [...currentMenu.items].sort((a, b) => a.price - b.price).slice(0, 3);
+
+    container.innerHTML = popular.map(
+      item => `
+        <div class="w3-col m4">
+          <div class="w3-card w3-padding">
+          <h5>${item.item_name}</h5>
+          <p>$${item.price.toFixed(2)}</p>
+</div>
+           </div>
+        `).join('');
+  }
+
+
+  // Update Cart Display
+  function updateCartDisplay() {
+    const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    const total = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+    document.getElementById('cart-count').textContent = cartCount;
+    document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+
+    // Render cart detail
+    document.getElementById('cartItems').innerHTML = cartItems.map(item => `
+    <div class="cart-item w3-row">
+      <span class="w3-col s8">${item.item_name} × ${item.quantity}</span>
+      <span class="w3-col s4 w3-right-align">$${(item.price * item.quantity).toFixed(2)}</span>
+    </div>
+  `).join('');
+  }
+
+
+
+  //create orders
+  async function createOrder() {
+    const hallid = document.getElementById('hallSelect').value;
+    const pickupTime = document.getElementById('pickupTime').value;
+    const total = parseFloat(document.getElementById('cartTotal').innerText);
+
+    //get studentID
+    const studentId = '10001';
+    if (!hallid || !pickupTime) {
+      return alert('please get hallid or pickupTime');
+    }
+
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          student_id: studentId,
+          hall_id: hallid,
+          total_amount: total,
+          pickup_time: pickupTime
+        })
+      });
+      const result = await response.json();
+      if (response.ok) {
+        alert('orders create ok');
+        loadRecentOrders();//update orders
+      } else {
+        throw new Error(result.errors || 'orders created failured');
+      }
+    } catch (error) {
+      alert('error' + error.message);
+    }
+  }
+  async function logout() {
+    try {
+      await fetch('/api/logout', { method: 'POST' });
+    } catch (error) {
+      console.error('Logout failed:', error);
+    } finally {
+      localStorage.clear();
+      window.location.href = 'login.html';
+    }
+  }
+
+  function addToCart(itemId){
+    fetch(`/api/carts/add`,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify({item_id:itemId})
+    }).then(response=>response.json())
+      .then(data=>{
+        console.log("foodSystemCart.data",data);
+      if(data.success){
+        window.location.href = 'foodSystemCart.html';
+      }else{
+        alert('Failed to add item.');
+      }
+    }).catch(err=>{
+      console.error(err);
+      alert('Error adding item to cart.');
+    });
+  }
+</script>
+</body>
+</html>

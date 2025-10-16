@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Orders_management</title>
+  <style>
+    .orders-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .order-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .order-table th, .order-table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    .order-table th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <div class="w3-container w3-teal">
+    <h2>Orders Management</h2>
+  </div>
+ <div class="w3-container orders-container">
+   <table class="table">
+     <tr>
+       <th>Order ID</th>
+       <th>Orders Name</th>
+       <th>Date</th>
+       <th>Status</th>
+       <th>Total</th>
+       <th>Operation</th>
+     </tr>
+     <tr>
+       <td>1001</td>
+       <td>John Doe</td>
+       <td>2025-04-15</td>
+       <td>Pending</td>
+       <td>$45.00</td>
+       <td>
+         <button class="w3-button w3-green w3-small">View</button>
+         <button class="w3-button w3-green w3-small">Update</button>
+         <button class="w3-button w3-green w3-small">Delete</button>
+       </td>
+     </tr>
+   </table>
+ </div>
+
+</body>
+</html>

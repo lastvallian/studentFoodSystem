@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Food System - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/w3.css">
+  <style>
+    .login-container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="w3-container login-container">
+  <div class="w3-card-4">
+    <div class="w3-container w3-teal">
+      <h2>Student FoodSystem Login</h2>
+    </div>
+
+    <form class="w3-container" id="loginForm">
+      <p>
+        <label>Username</label>
+        <input class="w3-input" type="text" id="username" required>
+      </p>
+      <p>
+        <label>Password</label>
+        <input class="w3-input" type="password" id="password" required>
+      </p>
+      <p>
+        <button class="w3-button w3-teal" type="submit">Login</button>
+        <a href="register.html" class="w3-button w3-blue">Register</a>
+      </p>
+      <p>
+        <input class="w3-check" type="checkbox" id="rememberMe">
+        <label>Remember me</label>
+      </p>
+    </form>
+    <p>forget password<a href="reset-password.html">restpassword</a></p>
+    <div class="w3-container w3-padding-16 w3-light-grey">
+      <a href="forgot-password.html" class="w3-right">Forgot password?</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit',async function(e) {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+   try{
+     const response=await fetch('/api/users/login',{
+       method:'POST',
+       headers:{'Content-type':'application/json'},
+       body:JSON.stringify({username,password})
+     });
+     const data = await response.json();
+     console.log('Login response status:', response.status);
+     console.log('Login response body:', data);
+     if(response.ok){
+       // admin jump into
+       if (username === 'admin') {
+         window.location.href = 'admin_dashboard.html';
+       } else {
+         window.location.href = 'foodSystemMain.html';
+       }
+
+     } else{
+       alert(data.error || 'Login failed');
+     }
+
+   }catch (err) {
+     console.error(err);
+     alert('Network or server error');
+   }
+
+   });
+
+</script>
+</body>
+</html>

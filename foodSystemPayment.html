@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Food System--Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/w3.css">
+    <style>
+        .payment-container {padding:20px;}
+        .payment-card {margin-bottom:20px;}
+        .payment-method {display:flex;align-items:center;margin:10px 0; }
+        .payment-icon {font-size:2em;margin-right: 15px;color:#555;}
+        .food-item-row{
+            display: flex;justify-content:space-between ;padding:10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .balance-display{
+            font-size:1.5em;font-weight:bold;color:#f56c6c;
+        }
+        .checkout-btn{width: 100%;padding: 15px;font-size: 1.1em}
+
+    </style>
+
+
+</head>
+<body>
+<!-- Sidebar Menu--->
+  <div class="w3-sidebar w3-bar-block w3-light-grey w3-card" style="width:200px">
+      <div class="w3-container w3-teal">
+          <h3> Payment menu</h3>
+      </div>
+      <a href="#" class="w3-bar-item w3-button w3-padding-16">
+       <i class="fas fa-utensils w3-margin-right"></i>Food Order Payment
+      </a>
+    <a href="order_history.html" class="w3-bar-item w3-button w3-padding-16">
+      <i class="fas fa-history w3-margin-right"></i>Order History
+    </a>
+      <a href="#" class="w3-bar-item w3-button w3-padding-16">
+          <i class="fas fa-file-invoice-dollar w3-margin-right"></i>Bills
+      </a>
+      <a href="#" class="w3-bar-item w3-button w3-padding-16">
+          <i class="fas fa-cog w3-margin-right"></i>Settings
+      </a>
+      <div class="w3-container w3-padding-16">
+          <button class="w3-button w3-red w3-block" button="loginOut()">
+
+          </button>
+      </div>
+  </div>
+<!--Main Content-->
+<div style ="margin-left:200px" class="payment-container"></div>
+<!---Header-->
+<div class="w3-container w3-teal w3-margin-bottom">
+    <div class="w3-row">
+        <div class="w3-col m6">
+            <h1>
+                <i class="fas fa-cash-register"></i>Payment
+            </h1>
+        </div>
+    </div>
+</div>
+<!--Balance Section--->
+<div class="w3-card w3-padding-payment">
+    <h3><i class="fas fa-wallet"></i>Your Meal Plan </h3>
+    <div class="balance-display">
+        Current Balance:$<span id="studentBalance">25.5$</span>
+        <button class="w3-button w3-yellow w3-small w3-margin-left">Add Funds</button>
+        <button class="w3-button w3-yellow w3-small w3-margin-left">Refund </button>
+    </div>
+</div>
+
+<!---Address section-->
+<div class="w3-card w3-padding payment">
+    <h3><i class="fas fa-map-marker-alt"></i></h3>
+    <div class="w3-row">
+        <div class="w3-col m10">
+            <p id="pickUpAddress"> Dorm Building B, Room 205 </p>
+        </div>
+        <div class="w3-col m2">
+            <button class="w3-button w3-blue w3-small">Change Address</button>
+        </div>
+    </div>
+    <div class="w3-panel w3-pale-yellow">
+        <p> <i class=""></i> Delivery Charge:$2.5</p>
+    </div>
+</div>
+<!--Payment Method--->
+<div class="w3-card w3-padding payment-card">
+    <h3><i class="fas fa-credit-card"></i>Payment Method</h3>
+    <div class="payment-method">
+        <i class="fab fa-paypal payment-icon"></i>
+        <div>
+            <h4>PayPal</h4>
+            <p>student@fitchburgstate.edu</p>
+        </div>
+        <div class="w3-right">
+            <input class="w3-radio" type="radio" name="payment" checked>
+        </div>
+        <div class="payment-method">
+            <i class="fab cc-visa payment-icon"></i>
+            <div>
+                <h4>Visa</h4>
+                <p>**** **** **** 4242</p>
+            </div>
+            <div class="w3-right">
+                <input class="w3-radio" type="radio" name="payment" >
+            </div>
+            </div>
+            <div class="payment-method">
+                <i class="fab cc-amex payment-icon"></i>
+                <div>
+                    <h4>American Express</h4>
+                    <p>**** **** **** 1005</p>
+                </div>
+                <div class="w3-right">
+                    <input class="w3-radio" type="radio" name="payment" >
+                </div>
+                </div>
+    </div>
+    <button class="w3-button w3-block w3-light-grey w3-left-align">
+        <i class="fas fa-plus"></i>
+        Add Payment Method>
+    </button>
+</div>
+<!--Order Summary-->
+<div class="w3-card w3-padding payment-card">
+ <h3><i class="fas fa-receipt"></i> Order Summary</h3>
+  <div id="paymentItems"></div>
+    <button class="w3-button w3-green checkout-btn" onClick="processPayment()"></button>
+</div>
+
+<script>
+  fetch ('./api/cart/items').then(res=>res.json()).then(
+    items=>{
+      const container =document.getElementById('paymentItems');
+      let total =0;
+      container.innerHTML=items.map(item=>{
+        total+=item.price;
+        return `
+         <div class="w3-card w3-padding w3-margin-bottom">
+           <h4>${item.item_name}</h4>
+           <p>Price:$${item.price.toFixed(2)}</p>
+         </div>
+          `;
+      }).join('') + `<h3>Total: $${total.toFixed(2)}</h3>`;
+    }
+  )
+</script>
+
+</body>
+</html>

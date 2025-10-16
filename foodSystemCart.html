@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Cart</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css" />
+</head>
+<body>
+<!---Food Menu-->
+<div class="w3-container w3-card w3-white w3-margin-top">
+  <h3>Food Menu</h3>
+  <div class="w3-row-padding" id="foodMenu"></div>
+  <a href="foodSystemPayment.html" class="w3-button w3-green w3-margin-top">Go to Payment</a>
+  <button class="w3-button w3-red w3-margin-top" onclick="logout()">Logout</button>
+</div>
+<!---Header-->
+<div class="w3-container w3-teal w3-margin-bottom" >
+  <p>Items in Cart: <span id="cart-count"></span></p>
+  <p>Total: <span id="cartTotal"></span></p>
+  <div class="w3-row">
+    <div class="w3-col m6" id="addCart">
+    </div>
+  </div>
+</div>
+<div id="cartItems" class="w3-container"></div>
+
+</body>
+<script>
+  let cartItems=[];
+  //add items to cart
+  async function loadCart(){
+   try{
+     const  res= await fetch(`/api/carts/items`);
+     const  data= await res.json();
+     data.forEach(item => item.quantity = item.quantity || 1);
+     cartItems =data;
+     console.log('Cart Data:', data);
+     renderCart();
+  } catch(err){
+   console.err('loading cart is' ,err);
+   }
+  }
+// render for cart
+  function renderCart(){
+    const container =document.getElementById('cartItems');
+    container.innerHTML='';
+    if(cartItems.length===0){
+      container.innerHTML='<p> cart is empty</p>';
+      document.getElementById('cart-count').textContent='0';
+      document.getElementById('cartTotal').textContent='$0.00';
+      return;
+    }
+    cartItems.forEach(item=>{
+      const div =document.createElement('div');
+      div.className='w3-row w3-padding w3-border-bottom';
+      div.innerHTML=`
+        <div class="w3-col s6">${item.item_name} - $${item.price}</div>
+        <div class="w3-col s3">stock: ${item.stock}</div>
+        <div class="w3-col s3 w3-right-align">
+          <button class="w3-button w3-red w3-small" onclick="removeFromCart('${item.item_id}')">Remove</button>
+        </div>
+      `
+      container.appendChild(div);
+    });
+    updateCartDisplay();
+  }
+
+  // Update Cart Display
+  function updateCartDisplay() {
+    const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    const total = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    console.log( "updateCartDisplay",cartCount, total);
+    document.getElementById('cart-count').textContent = cartCount;
+    document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+
+
+  }
+
+  function removeFromCart(itemId){
+    fetch(`/api/carts/remove/${itemId}`,{method:'DELETE'})
+      .then(res=>res.json())
+      .then(()=>{
+        loadCart();
+      })
+  }
+  //loading
+  window.addEventListener('DOMContentLoaded',loadCart);
+</script>
+</html>

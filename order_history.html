@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta >Titleharset="UTF-8">
+    <title>Order History -Student Food System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/w3.css">
+    <style>
+        history-container {padding: 20px;}
+        .order-card {margin-bottom: 15px;}
+        .order-status {padding: 5px 10px; border-radius: 12px; font-size: 0.9em;}
+        .status-preparing {background: #FFF3CD; color: #856404;}
+        .status-completed {background: #D4EDDA; color: #155724;}
+    </style>
+</head>
+<body>
+  <!--- SideBar Menu-->
+<div class="w3-sidebar w3-bar-block w3-light-grey w3-card" style="width:200px">
+    <div class="w3-container w3-teal">
+        <h3>Order Menu</h3>
+    </div>
+    <a href="foodSystemMain.html" class="w3-bar-item w3-padding-16">
+        <i class="fas fa-untensils w3-margin-right"></i> New Orders
+
+    <a href="#" class="w3-bar-item w3-button w3-padding-16 w3-teal">
+        <i class="fas fa-history w3-margin-right"></i>Order history
+    </a>
+      <a  href="order_tracking.html" class="w3-bar-item w3-button w3-padding-16 w3-teal">
+        <i class="fas fa-history w3-margin-right"></i>Order tracking
+      </a>
+      <a  href="feed_back.html" class="w3-bar-item w3-button w3-padding-16 w3-teal">
+        <i class="fas fa-history w3-margin-right"></i>Order feedback
+      </a>
+</div>
+<div style="margin-left:200px " class="history-container">
+    <div class="w3-container w3-teal w3-margin-bottom">
+        <h1><i class="fas fa-history"></i>Orders history</h1>
+    </div>
+    <!---Orders-->
+    <div class="w3-card w3-padding order-card">
+        <div class="w3-row">
+            <div class="w3-col m8">
+                <h4><i class="fas fa-hamburger"></i>ChickenBurger</h4>
+                <p> Order #12345  - 2023-09-20 18:30 </p>
+            </div>
+            <div class="3-col m4 w3-right-align">
+                <div class="order-status status-completed">Completed</div>
+                <p class="w3-large">$12.99</p>
+                <button class="w3-button w3-teal w3-small">Redo ORDER</button>
+            </div>
+        </div>
+    </div>
+    <div class="w3-card w3-padding order-card">
+        <div class="w3-row">
+            <div class="w3-col m8">
+                <h4><i class="fas fa-hamburger"></i>Pizza</h4>
+                <p> Order #12346  - 2023-09-20 18:30 </p>
+            </div>
+            <div class="3-col m4 w3-right-align">
+                <div class="order-status status-completed">Completed</div>
+                <p class="w3-large">$8.99</p>
+                <button class="w3-button w3-teal w3-small">Redo ORDER</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

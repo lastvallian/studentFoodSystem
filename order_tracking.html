@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders_tracking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/w3.css">
+    <style>
+        .tracking-container {padding: 20px;}
+        .timeline {position: relative; max-width: 800px; margin: 0 auto;}
+        .timeline-step {padding-left: 30px; margin: 20px 0; border-left: 3px solid #4CAF50;}
+        .step-active {border-color: #4CAF50;}
+        .step-completed {border-color: #ccc;}
+    </style>
+</head>
+<div class="tracking-container">
+    <div class="w3-container w3-teal w3-margin-bottom">
+        <h1><i class="fas fa-map-marker-alt"></i> Order #12345 Tracking</h1>
+        <div>Order #12345 Tracking</div>
+    </div>
+</div>
+
+<div class="timeline">
+    <div class="timeline-step step-completed">
+        <h1><i class="fas fa-check-circle w3-text-green"></i> Order Received</h1>
+        <p>2023-09-20 18:30</p>
+    </div>
+    <div class="timeline-step step-active">
+        <h1><i class="fas fa-utensils w3-text-orange"></i> Order Received</h1>
+        <p>2023-09-20 18:30</p>
+    </div>
+    <div class="timeline-step step-active">
+        <h1><i class="fas fa-utensils w3-text-orange"></i> Preparing your meal</h1>
+        <p>Estimated Completion:18:45</p>
+    </div>
+
+    <div class="timeline-step step-completed">
+        <h1><i class="fas fa-utensils w3-text-orange"></i> Out for Delivery</h1>
+    </div>
+    <div class="timeline-step">
+        <h1><i class="fas fa-utensils checkered"></i> Orders Completed</h1>
+        <p> Completion time :18:50</p>
+    </div>
+
+    <div class="w3-panel w3-pale-blue">
+        <h4><i class="fas fa-info-circle"></i> Delivery stuff</h4>
+        <p> location: dining hall 2</p>
+    </div>
+
+</div>
+<body>
+
+</body>
+</html>
